@@ -1,0 +1,24 @@
+{
+  "frame_id": "0000000060",
+  "coordinate_frame": "rectified camera-02",
+  "units": "metres",
+  "axes": {
+    "x": "right",
+    "y": "down",
+    "z": "forward"
+  },
+  "stereo_count": 25025,
+  "lidar_count": 19056,
+  "stereo_sampling": "every fourth image row and column; valid depth only",
+  "lidar_scope": "forward camera field of view; original sensor returns transformed into camera-02",
+  "default_mode": "combined",
+  "modes": [
+    "combined",
+    "stereo",
+    "lidar"
+  ],
+  "viewer": "point-cloud.html",
+  "stereo_ply": "assets/point-cloud/stereo.ply",
+  "lidar_ply": "assets/point-cloud/lidar.ply",
+  "display_note": "Sensor colours identify source. Overlaying clouds does not correct geometry or fuse individual points."
+}

@@ -1,0 +1,82 @@
+{
+  "cohort": "unused_locked",
+  "description": "Historical release evaluation on 20 frames unused for configuration selection at the time. The portfolio replay is a separate, previously used demonstration window.",
+  "frame_count": 20,
+  "annotated_pixel_samples": 1373398,
+  "reference_bearing_detections": 144,
+  "available_detections": 143,
+  "rows": [
+    {
+      "id": "pixel_d1",
+      "label": "Pixel disparity outliers (D1)",
+      "unit": "%",
+      "legacy": 1.2497469779335633,
+      "v0.1": 1.158222161383663,
+      "evidence": "evidence/pixel_metrics.csv",
+      "source_field": "d1_all_pct",
+      "display_multiplier": 1
+    },
+    {
+      "id": "pixel_absrel",
+      "label": "Pixel depth mean relative error",
+      "unit": "%",
+      "legacy": 3.160429718170546,
+      "v0.1": 3.09651554446587,
+      "evidence": "evidence/pixel_metrics.csv",
+      "source_field": "depth_abs_rel",
+      "display_multiplier": 100
+    },
+    {
+      "id": "object_absrel",
+      "label": "Selected object-depth mean relative error",
+      "unit": "%",
+      "legacy": 5.2659028072140135,
+      "v0.1": 4.807713462765246,
+      "evidence": "evidence/object_metrics.csv",
+      "source_field": "abs_rel",
+      "display_multiplier": 100
+    },
+    {
+      "id": "object_p90",
+      "label": "Selected object-depth p90 absolute error",
+      "unit": "m",
+      "legacy": 1.1748157160314774,
+      "v0.1": 0.8780327720307123,
+      "evidence": "evidence/object_metrics.csv",
+      "source_field": "p90_ae_m",
+      "display_multiplier": 1
+    },
+    {
+      "id": "availability",
+      "label": "Reference-bearing estimate availability",
+      "unit": "%",
+      "legacy": 99.30555555555556,
+      "v0.1": 99.30555555555556,
+      "evidence": "evidence/object_metrics.csv",
+      "source_field": "availability_pct",
+      "display_multiplier": 1
+    }
+  ],
+  "runtime": {
+    "source": "saved 51-frame release run; machine-specific warm algorithm timings",
+    "v0.1": {
+      "count": 51,
+      "median": 755.322500015609,
+      "p95": 1591.1823000060394
+    },
+    "excludes": "loading, startup, plotting, export, and reference evaluation"
+  },
+  "reference": "KITTI semi-dense annotated depth; object reference is the central-60% box-region median, which can include an occluder or background.",
+  "definitions": {
+    "mean_relative_error": "Mean absolute estimate-reference difference divided by reference depth, displayed as a percentage; lower is better.",
+    "p90_absolute_error": "90% of available absolute depth errors fall at or below this value; lower is better.",
+    "availability": "Returned estimates divided by reference-bearing detections; availability does not establish accuracy or membership.",
+    "D1": "Percentage of reference samples with missing/invalid disparity or error exceeding both 3 pixels and 5% of reference disparity; lower is better."
+  },
+  "limits": [
+    "Box-reference error does not establish correct object membership.",
+    "No detector AP, tracking accuracy, physical-clearance, or real-time claim.",
+    "Only 10 people across the full 51-frame release evaluation; no robust pedestrian benchmark."
+  ],
+  "owner_verification": "pending"
+}

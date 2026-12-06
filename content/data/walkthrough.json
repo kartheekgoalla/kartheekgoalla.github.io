@@ -1,0 +1,1486 @@
+{
+  "keyframes": [
+    {
+      "frame_id": "0000000060",
+      "stages": [
+        {
+          "id": "left",
+          "title": "Left camera",
+          "src": "assets/frames/0000000060/left.png",
+          "alt": "Frame 60: left camera",
+          "caption": "KITTI's rectified left RGB image; detector input.",
+          "width": 1242,
+          "height": 375,
+          "kind": "measured_sensor_input"
+        },
+        {
+          "id": "right",
+          "title": "Right camera",
+          "src": "assets/frames/0000000060/right.png",
+          "alt": "Frame 60: right camera",
+          "caption": "Corresponding rectified right RGB image for stereo matching.",
+          "width": 1242,
+          "height": 375,
+          "kind": "measured_sensor_input"
+        },
+        {
+          "id": "rectified-pair",
+          "title": "Supplied rectification",
+          "src": "assets/frames/0000000060/rectified-pair.png",
+          "alt": "Frame 60: supplied rectification",
+          "caption": "Horizontal guides illustrate KITTI's existing alignment. Calibration and rectification were supplied by KITTI.",
+          "width": 2484,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "enhancement",
+          "title": "Light CLAHE",
+          "src": "assets/frames/0000000060/enhancement.png",
+          "alt": "Frame 60: light clahe",
+          "caption": "Left: raw grayscale. Right: CLAHE clip 1, 8x8 tiles. The runtime applies this to both stereo images before matching.",
+          "width": 2484,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "disparity",
+          "title": "Disparity",
+          "src": "assets/frames/0000000060/disparity.png",
+          "alt": "Frame 60: disparity",
+          "caption": "SGBM correspondence displacement; fixed 0-96 pixel scale. Black marks invalid samples.",
+          "width": 1242,
+          "height": 487,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "depth",
+          "title": "Metric depth",
+          "src": "assets/frames/0000000060/depth.png",
+          "alt": "Frame 60: metric depth",
+          "caption": "Z = fB/d using supplied intrinsics and stereo baseline; fixed 2-80 metre scale. Black marks invalid estimates.",
+          "width": 1242,
+          "height": 487,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "detections",
+          "title": "Object detections",
+          "src": "assets/frames/0000000060/detections.png",
+          "alt": "Frame 60: object detections",
+          "caption": "Pretrained YOLO11n car/person detections on the left RGB image. Numbered IDs apply only within this frame.",
+          "width": 1242,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "lidar-projection",
+          "title": "LiDAR projection",
+          "src": "assets/frames/0000000060/lidar-projection.png",
+          "alt": "Frame 60: lidar projection",
+          "caption": "Measured LiDAR returns transformed and projected with KITTI calibration. Colour encodes depth: warm near, cool far, capped at 80 m.",
+          "width": 1242,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "estimates",
+          "title": "Object-depth estimates",
+          "src": "assets/frames/0000000060/estimates.png",
+          "alt": "Frame 60: object-depth estimates",
+          "caption": "Central-60% box medians, at least three samples. Select LiDAR when available, otherwise stereo. These are estimated forward depths, with unverified object membership.",
+          "width": 1242,
+          "height": 598,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "bev",
+          "title": "Spatial representation",
+          "src": "assets/frames/0000000060/bev.png",
+          "alt": "Frame 60: spatial representation",
+          "caption": "Stereo and LiDAR occupancy with approximate object-position markers in camera-02 coordinates. Grey: stereo; yellow: LiDAR; green dot: LiDAR-selected estimate; magenta dot: stereo-selected estimate.",
+          "width": 620,
+          "height": 1010,
+          "kind": "estimated_or_derived_output"
+        }
+      ],
+      "objects": [
+        {
+          "class": "car",
+          "confidence": 0.854974091053009,
+          "bbox": [
+            278,
+            194,
+            456,
+            294
+          ],
+          "stereo_region_bbox": [
+            314,
+            214,
+            420,
+            274
+          ],
+          "lidar_region_bbox": [
+            314,
+            214,
+            420,
+            274
+          ],
+          "stereo_median_depth_m": 10.621671676635742,
+          "stereo_valid_pixel_count": 6276,
+          "lidar_median_depth_m": 10.353909679449442,
+          "lidar_point_count": 523,
+          "stereo_lidar_disagreement_m": 0.2677619971862999,
+          "fused_depth_m": 10.353909679449442,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -3.480673406407567,
+            1.020929686770504,
+            10.353909679449442
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.7864875197410583,
+          "bbox": [
+            62,
+            208,
+            288,
+            311
+          ],
+          "stereo_region_bbox": [
+            107,
+            229,
+            243,
+            290
+          ],
+          "lidar_region_bbox": [
+            107,
+            229,
+            243,
+            290
+          ],
+          "stereo_median_depth_m": 10.808343887329102,
+          "stereo_valid_pixel_count": 8102,
+          "lidar_median_depth_m": 10.74972871822499,
+          "lidar_point_count": 579,
+          "stereo_lidar_disagreement_m": 0.058615169104111686,
+          "fused_depth_m": 10.74972871822499,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -6.474221079483095,
+            1.2908833377927755,
+            10.74972871822499
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.6781185865402222,
+          "bbox": [
+            422,
+            189,
+            499,
+            244
+          ],
+          "stereo_region_bbox": [
+            437,
+            200,
+            484,
+            233
+          ],
+          "lidar_region_bbox": [
+            437,
+            200,
+            484,
+            233
+          ],
+          "stereo_median_depth_m": 18.981319427490234,
+          "stereo_valid_pixel_count": 1551,
+          "lidar_median_depth_m": 18.478462659096863,
+          "lidar_point_count": 142,
+          "stereo_lidar_disagreement_m": 0.5028567683933716,
+          "fused_depth_m": 18.478462659096863,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -3.8173843293858623,
+            1.117766931955103,
+            18.478462659096863
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.5796267986297607,
+          "bbox": [
+            637,
+            178,
+            687,
+            213
+          ],
+          "stereo_region_bbox": [
+            647,
+            185,
+            677,
+            206
+          ],
+          "lidar_region_bbox": [
+            647,
+            185,
+            677,
+            206
+          ],
+          "stereo_median_depth_m": 32.36814498901367,
+          "stereo_valid_pixel_count": 630,
+          "lidar_median_depth_m": 31.219068386030425,
+          "lidar_point_count": 53,
+          "stereo_lidar_disagreement_m": 1.1490766029832464,
+          "fused_depth_m": 31.219068386030425,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            2.2689733322476506,
+            0.9798337947830648,
+            31.219068386030425
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.5395441055297852,
+          "bbox": [
+            812,
+            162,
+            896,
+            206
+          ],
+          "stereo_region_bbox": [
+            829,
+            171,
+            879,
+            197
+          ],
+          "lidar_region_bbox": [
+            829,
+            171,
+            879,
+            197
+          ],
+          "stereo_median_depth_m": 26.50839614868164,
+          "stereo_valid_pixel_count": 1300,
+          "lidar_median_depth_m": 25.337812442006353,
+          "lidar_point_count": 15,
+          "stereo_lidar_disagreement_m": 1.1705837066752878,
+          "fused_depth_m": 25.337812442006353,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            8.583879414468214,
+            0.3914074863705701,
+            25.337812442006353
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.4061884880065918,
+          "bbox": [
+            732,
+            160,
+            895,
+            206
+          ],
+          "stereo_region_bbox": [
+            765,
+            169,
+            862,
+            197
+          ],
+          "lidar_region_bbox": [
+            765,
+            169,
+            862,
+            197
+          ],
+          "stereo_median_depth_m": 26.059101104736328,
+          "stereo_valid_pixel_count": 2344,
+          "lidar_median_depth_m": 10.005314570366872,
+          "lidar_point_count": 125,
+          "stereo_lidar_disagreement_m": 16.053786534369458,
+          "fused_depth_m": 10.005314570366872,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            2.8279753881201484,
+            0.14069108465287697,
+            10.005314570366872
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.34307023882865906,
+          "bbox": [
+            492,
+            179,
+            523,
+            206
+          ],
+          "stereo_region_bbox": [
+            498,
+            184,
+            517,
+            201
+          ],
+          "lidar_region_bbox": [
+            498,
+            184,
+            517,
+            201
+          ],
+          "stereo_median_depth_m": 50.82601547241211,
+          "stereo_valid_pixel_count": 323,
+          "lidar_median_depth_m": 46.98252166218616,
+          "lidar_point_count": 6,
+          "stereo_lidar_disagreement_m": 3.843493810225951,
+          "fused_depth_m": 46.98252166218616,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -6.645533938250984,
+            1.2792382443430312,
+            46.98252166218616
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.301045686006546,
+          "bbox": [
+            0,
+            187,
+            91,
+            248
+          ],
+          "stereo_region_bbox": [
+            18,
+            199,
+            73,
+            236
+          ],
+          "lidar_region_bbox": [
+            18,
+            199,
+            73,
+            236
+          ],
+          "stereo_median_depth_m": null,
+          "stereo_valid_pixel_count": 0,
+          "lidar_median_depth_m": 21.907937192121764,
+          "lidar_point_count": 112,
+          "stereo_lidar_disagreement_m": null,
+          "fused_depth_m": 21.907937192121764,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -17.126444975823397,
+            1.3555795683017922,
+            21.907937192121764
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.26296696066856384,
+          "bbox": [
+            717,
+            162,
+            780,
+            204
+          ],
+          "stereo_region_bbox": [
+            730,
+            170,
+            767,
+            196
+          ],
+          "lidar_region_bbox": [
+            730,
+            170,
+            767,
+            196
+          ],
+          "stereo_median_depth_m": 33.06423568725586,
+          "stereo_valid_pixel_count": 591,
+          "lidar_median_depth_m": 34.572184310805866,
+          "lidar_point_count": 90,
+          "stereo_lidar_disagreement_m": 1.507948623550007,
+          "fused_depth_m": 34.572184310805866,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            6.657286914699516,
+            0.48614144765746253,
+            34.572184310805866
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "0000000090",
+      "stages": [
+        {
+          "id": "left",
+          "title": "Left camera",
+          "src": "assets/frames/0000000090/left.png",
+          "alt": "Frame 90: left camera",
+          "caption": "KITTI's rectified left RGB image; detector input.",
+          "width": 1242,
+          "height": 375,
+          "kind": "measured_sensor_input"
+        },
+        {
+          "id": "right",
+          "title": "Right camera",
+          "src": "assets/frames/0000000090/right.png",
+          "alt": "Frame 90: right camera",
+          "caption": "Corresponding rectified right RGB image for stereo matching.",
+          "width": 1242,
+          "height": 375,
+          "kind": "measured_sensor_input"
+        },
+        {
+          "id": "rectified-pair",
+          "title": "Supplied rectification",
+          "src": "assets/frames/0000000090/rectified-pair.png",
+          "alt": "Frame 90: supplied rectification",
+          "caption": "Horizontal guides illustrate KITTI's existing alignment. Calibration and rectification were supplied by KITTI.",
+          "width": 2484,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "enhancement",
+          "title": "Light CLAHE",
+          "src": "assets/frames/0000000090/enhancement.png",
+          "alt": "Frame 90: light clahe",
+          "caption": "Left: raw grayscale. Right: CLAHE clip 1, 8x8 tiles. The runtime applies this to both stereo images before matching.",
+          "width": 2484,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "disparity",
+          "title": "Disparity",
+          "src": "assets/frames/0000000090/disparity.png",
+          "alt": "Frame 90: disparity",
+          "caption": "SGBM correspondence displacement; fixed 0-96 pixel scale. Black marks invalid samples.",
+          "width": 1242,
+          "height": 487,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "depth",
+          "title": "Metric depth",
+          "src": "assets/frames/0000000090/depth.png",
+          "alt": "Frame 90: metric depth",
+          "caption": "Z = fB/d using supplied intrinsics and stereo baseline; fixed 2-80 metre scale. Black marks invalid estimates.",
+          "width": 1242,
+          "height": 487,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "detections",
+          "title": "Object detections",
+          "src": "assets/frames/0000000090/detections.png",
+          "alt": "Frame 90: object detections",
+          "caption": "Pretrained YOLO11n car/person detections on the left RGB image. Numbered IDs apply only within this frame.",
+          "width": 1242,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "lidar-projection",
+          "title": "LiDAR projection",
+          "src": "assets/frames/0000000090/lidar-projection.png",
+          "alt": "Frame 90: lidar projection",
+          "caption": "Measured LiDAR returns transformed and projected with KITTI calibration. Colour encodes depth: warm near, cool far, capped at 80 m.",
+          "width": 1242,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "estimates",
+          "title": "Object-depth estimates",
+          "src": "assets/frames/0000000090/estimates.png",
+          "alt": "Frame 90: object-depth estimates",
+          "caption": "Central-60% box medians, at least three samples. Select LiDAR when available, otherwise stereo. These are estimated forward depths, with unverified object membership.",
+          "width": 1242,
+          "height": 598,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "bev",
+          "title": "Spatial representation",
+          "src": "assets/frames/0000000090/bev.png",
+          "alt": "Frame 90: spatial representation",
+          "caption": "Stereo and LiDAR occupancy with approximate object-position markers in camera-02 coordinates. Grey: stereo; yellow: LiDAR; green dot: LiDAR-selected estimate; magenta dot: stereo-selected estimate.",
+          "width": 620,
+          "height": 1010,
+          "kind": "estimated_or_derived_output"
+        }
+      ],
+      "objects": [
+        {
+          "class": "car",
+          "confidence": 0.8251463770866394,
+          "bbox": [
+            220,
+            199,
+            382,
+            290
+          ],
+          "stereo_region_bbox": [
+            252,
+            217,
+            350,
+            272
+          ],
+          "lidar_region_bbox": [
+            252,
+            217,
+            350,
+            272
+          ],
+          "stereo_median_depth_m": 13.311574935913086,
+          "stereo_valid_pixel_count": 5254,
+          "lidar_median_depth_m": 12.324647874581334,
+          "lidar_point_count": 150,
+          "stereo_lidar_disagreement_m": 0.9869270613317518,
+          "fused_depth_m": 12.324647874581334,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -5.2705280970451085,
+            1.2237915241604895,
+            12.324647874581334
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.7947278618812561,
+          "bbox": [
+            365,
+            193,
+            438,
+            249
+          ],
+          "stereo_region_bbox": [
+            380,
+            204,
+            423,
+            238
+          ],
+          "lidar_region_bbox": [
+            380,
+            204,
+            423,
+            238
+          ],
+          "stereo_median_depth_m": 19.158716201782227,
+          "stereo_valid_pixel_count": 1461,
+          "lidar_median_depth_m": 18.463858045682194,
+          "lidar_point_count": 145,
+          "stereo_lidar_disagreement_m": 0.6948581561000324,
+          "fused_depth_m": 18.463858045682194,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -5.324153374500051,
+            1.2320366759317147,
+            18.463858045682194
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.715472936630249,
+          "bbox": [
+            806,
+            153,
+            930,
+            198
+          ],
+          "stereo_region_bbox": [
+            831,
+            162,
+            905,
+            189
+          ],
+          "lidar_region_bbox": [
+            831,
+            162,
+            905,
+            189
+          ],
+          "stereo_median_depth_m": 27.333101272583008,
+          "stereo_valid_pixel_count": 1998,
+          "lidar_median_depth_m": 25.909975127544854,
+          "lidar_point_count": 25,
+          "stereo_lidar_disagreement_m": 1.4231261450381538,
+          "fused_depth_m": 25.909975127544854,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            9.280446619691917,
+            0.09501623295287737,
+            25.909975127544854
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.6311768293380737,
+          "bbox": [
+            489,
+            185,
+            528,
+            212
+          ],
+          "stereo_region_bbox": [
+            497,
+            190,
+            520,
+            207
+          ],
+          "lidar_region_bbox": [
+            497,
+            190,
+            520,
+            207
+          ],
+          "stereo_median_depth_m": 38.437171936035156,
+          "stereo_valid_pixel_count": 391,
+          "lidar_median_depth_m": 35.9286676679226,
+          "lidar_point_count": 17,
+          "stereo_lidar_disagreement_m": 2.508504268112553,
+          "fused_depth_m": 35.9286676679226,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -5.032205530567413,
+            1.2770318321711294,
+            35.9286676679226
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.6033125519752502,
+          "bbox": [
+            458,
+            187,
+            497,
+            224
+          ],
+          "stereo_region_bbox": [
+            466,
+            194,
+            489,
+            217
+          ],
+          "lidar_region_bbox": [
+            466,
+            194,
+            489,
+            217
+          ],
+          "stereo_median_depth_m": 29.56705665588379,
+          "stereo_valid_pixel_count": 529,
+          "lidar_median_depth_m": 28.555197371490593,
+          "lidar_point_count": 42,
+          "stereo_lidar_disagreement_m": 1.0118592843931964,
+          "fused_depth_m": 28.555197371490593,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -5.226309555607265,
+            1.2919809642513225,
+            28.555197371490593
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.4210428297519684,
+          "bbox": [
+            418,
+            190,
+            474,
+            235
+          ],
+          "stereo_region_bbox": [
+            429,
+            199,
+            463,
+            226
+          ],
+          "lidar_region_bbox": [
+            429,
+            199,
+            463,
+            226
+          ],
+          "stereo_median_depth_m": 23.837007522583008,
+          "stereo_valid_pixel_count": 918,
+          "lidar_median_depth_m": 23.106074266058506,
+          "lidar_point_count": 80,
+          "stereo_lidar_disagreement_m": 0.7309332565245015,
+          "fused_depth_m": 23.106074266058506,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -5.2377212343922475,
+            1.2695988308748876,
+            23.106074266058506
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.3501672148704529,
+          "bbox": [
+            1187,
+            131,
+            1241,
+            174
+          ],
+          "stereo_region_bbox": [
+            1198,
+            140,
+            1230,
+            165
+          ],
+          "lidar_region_bbox": [
+            1198,
+            140,
+            1230,
+            165
+          ],
+          "stereo_median_depth_m": 31.218008041381836,
+          "stereo_valid_pixel_count": 800,
+          "lidar_median_depth_m": 24.908016220683272,
+          "lidar_point_count": 9,
+          "stereo_lidar_disagreement_m": 6.3099918206985635,
+          "fused_depth_m": 24.908016220683272,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            20.86574098628686,
+            -0.7026351667498284,
+            24.908016220683272
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.3206815719604492,
+          "bbox": [
+            736,
+            154,
+            931,
+            202
+          ],
+          "stereo_region_bbox": [
+            775,
+            164,
+            892,
+            192
+          ],
+          "lidar_region_bbox": [
+            775,
+            164,
+            892,
+            192
+          ],
+          "stereo_median_depth_m": 28.604408264160156,
+          "stereo_valid_pixel_count": 3276,
+          "lidar_median_depth_m": 28.05879636992428,
+          "lidar_point_count": 85,
+          "stereo_lidar_disagreement_m": 0.5456118942358756,
+          "fused_depth_m": 28.05879636992428,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            8.708493679870509,
+            0.2001150683043034,
+            28.05879636992428
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.3205159306526184,
+          "bbox": [
+            634,
+            173,
+            678,
+            202
+          ],
+          "stereo_region_bbox": [
+            643,
+            179,
+            669,
+            196
+          ],
+          "lidar_region_bbox": [
+            643,
+            179,
+            669,
+            196
+          ],
+          "stereo_median_depth_m": 53.01679229736328,
+          "stereo_valid_pixel_count": 442,
+          "lidar_median_depth_m": 46.35183368910123,
+          "lidar_point_count": 14,
+          "stereo_lidar_disagreement_m": 6.664958608262054,
+          "fused_depth_m": 46.35183368910123,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            2.9833667773775967,
+            0.9408641519501697,
+            46.35183368910123
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "0000000120",
+      "stages": [
+        {
+          "id": "left",
+          "title": "Left camera",
+          "src": "assets/frames/0000000120/left.png",
+          "alt": "Frame 120: left camera",
+          "caption": "KITTI's rectified left RGB image; detector input.",
+          "width": 1242,
+          "height": 375,
+          "kind": "measured_sensor_input"
+        },
+        {
+          "id": "right",
+          "title": "Right camera",
+          "src": "assets/frames/0000000120/right.png",
+          "alt": "Frame 120: right camera",
+          "caption": "Corresponding rectified right RGB image for stereo matching.",
+          "width": 1242,
+          "height": 375,
+          "kind": "measured_sensor_input"
+        },
+        {
+          "id": "rectified-pair",
+          "title": "Supplied rectification",
+          "src": "assets/frames/0000000120/rectified-pair.png",
+          "alt": "Frame 120: supplied rectification",
+          "caption": "Horizontal guides illustrate KITTI's existing alignment. Calibration and rectification were supplied by KITTI.",
+          "width": 2484,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "enhancement",
+          "title": "Light CLAHE",
+          "src": "assets/frames/0000000120/enhancement.png",
+          "alt": "Frame 120: light clahe",
+          "caption": "Left: raw grayscale. Right: CLAHE clip 1, 8x8 tiles. The runtime applies this to both stereo images before matching.",
+          "width": 2484,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "disparity",
+          "title": "Disparity",
+          "src": "assets/frames/0000000120/disparity.png",
+          "alt": "Frame 120: disparity",
+          "caption": "SGBM correspondence displacement; fixed 0-96 pixel scale. Black marks invalid samples.",
+          "width": 1242,
+          "height": 487,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "depth",
+          "title": "Metric depth",
+          "src": "assets/frames/0000000120/depth.png",
+          "alt": "Frame 120: metric depth",
+          "caption": "Z = fB/d using supplied intrinsics and stereo baseline; fixed 2-80 metre scale. Black marks invalid estimates.",
+          "width": 1242,
+          "height": 487,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "detections",
+          "title": "Object detections",
+          "src": "assets/frames/0000000120/detections.png",
+          "alt": "Frame 120: object detections",
+          "caption": "Pretrained YOLO11n car/person detections on the left RGB image. Numbered IDs apply only within this frame.",
+          "width": 1242,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "lidar-projection",
+          "title": "LiDAR projection",
+          "src": "assets/frames/0000000120/lidar-projection.png",
+          "alt": "Frame 120: lidar projection",
+          "caption": "Measured LiDAR returns transformed and projected with KITTI calibration. Colour encodes depth: warm near, cool far, capped at 80 m.",
+          "width": 1242,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "estimates",
+          "title": "Object-depth estimates",
+          "src": "assets/frames/0000000120/estimates.png",
+          "alt": "Frame 120: object-depth estimates",
+          "caption": "Central-60% box medians, at least three samples. Select LiDAR when available, otherwise stereo. These are estimated forward depths, with unverified object membership.",
+          "width": 1242,
+          "height": 598,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "bev",
+          "title": "Spatial representation",
+          "src": "assets/frames/0000000120/bev.png",
+          "alt": "Frame 120: spatial representation",
+          "caption": "Stereo and LiDAR occupancy with approximate object-position markers in camera-02 coordinates. Grey: stereo; yellow: LiDAR; green dot: LiDAR-selected estimate; magenta dot: stereo-selected estimate.",
+          "width": 620,
+          "height": 1010,
+          "kind": "estimated_or_derived_output"
+        }
+      ],
+      "objects": [
+        {
+          "class": "car",
+          "confidence": 0.9126454591751099,
+          "bbox": [
+            933,
+            196,
+            1241,
+            370
+          ],
+          "stereo_region_bbox": [
+            995,
+            231,
+            1179,
+            335
+          ],
+          "lidar_region_bbox": [
+            995,
+            231,
+            1179,
+            335
+          ],
+          "stereo_median_depth_m": 4.52202033996582,
+          "stereo_valid_pixel_count": 9516,
+          "lidar_median_depth_m": 4.519931318863276,
+          "lidar_point_count": 475,
+          "stereo_lidar_disagreement_m": 0.002089021102544386,
+          "fused_depth_m": 4.519931318863276,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            2.9908335667422583,
+            0.6899880006928457,
+            4.519931318863276
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.8604018092155457,
+          "bbox": [
+            10,
+            200,
+            300,
+            335
+          ],
+          "stereo_region_bbox": [
+            68,
+            227,
+            242,
+            308
+          ],
+          "lidar_region_bbox": [
+            68,
+            227,
+            242,
+            308
+          ],
+          "stereo_median_depth_m": 9.28995132446289,
+          "stereo_valid_pixel_count": 10318,
+          "lidar_median_depth_m": 8.857614000728738,
+          "lidar_point_count": 484,
+          "stereo_lidar_disagreement_m": 0.4323373237341528,
+          "fused_depth_m": 8.857614000728738,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -5.580180799757871,
+            1.1618765515827822,
+            8.857614000728738
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.8596296906471252,
+          "bbox": [
+            732,
+            181,
+            871,
+            268
+          ],
+          "stereo_region_bbox": [
+            760,
+            198,
+            843,
+            251
+          ],
+          "lidar_region_bbox": [
+            760,
+            198,
+            843,
+            251
+          ],
+          "stereo_median_depth_m": 12.449287414550781,
+          "stereo_valid_pixel_count": 4393,
+          "lidar_median_depth_m": 12.086046422544413,
+          "lidar_point_count": 413,
+          "stereo_lidar_disagreement_m": 0.36324099200636795,
+          "fused_depth_m": 12.086046422544413,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            3.215083855737088,
+            0.8650912537747212,
+            12.086046422544413
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.8303669691085815,
+          "bbox": [
+            336,
+            185,
+            449,
+            249
+          ],
+          "stereo_region_bbox": [
+            359,
+            198,
+            426,
+            236
+          ],
+          "lidar_region_bbox": [
+            359,
+            198,
+            426,
+            236
+          ],
+          "stereo_median_depth_m": 18.468311309814453,
+          "stereo_valid_pixel_count": 2505,
+          "lidar_median_depth_m": 17.70157981782507,
+          "lidar_point_count": 112,
+          "stereo_lidar_disagreement_m": 0.7667314919893826,
+          "fused_depth_m": 17.70157981782507,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -5.325144513102001,
+            1.0830396563307856,
+            17.70157981782507
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.6325885653495789,
+          "bbox": [
+            694,
+            178,
+            757,
+            238
+          ],
+          "stereo_region_bbox": [
+            707,
+            190,
+            744,
+            226
+          ],
+          "lidar_region_bbox": [
+            707,
+            190,
+            744,
+            226
+          ],
+          "stereo_median_depth_m": 18.303415298461914,
+          "stereo_valid_pixel_count": 1306,
+          "lidar_median_depth_m": 17.35883533794517,
+          "lidar_point_count": 96,
+          "stereo_lidar_disagreement_m": 0.9445799605167444,
+          "fused_depth_m": 17.35883533794517,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            2.789314432587652,
+            0.845546430612594,
+            17.35883533794517
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.509804904460907,
+          "bbox": [
+            667,
+            175,
+            713,
+            217
+          ],
+          "stereo_region_bbox": [
+            676,
+            183,
+            704,
+            209
+          ],
+          "lidar_region_bbox": [
+            676,
+            183,
+            704,
+            209
+          ],
+          "stereo_median_depth_m": 27.212158203125,
+          "stereo_valid_pixel_count": 696,
+          "lidar_median_depth_m": 26.022198776682302,
+          "lidar_point_count": 64,
+          "stereo_lidar_disagreement_m": 1.189959426442698,
+          "fused_depth_m": 26.022198776682302,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            2.90108733768931,
+            0.8347586174431194,
+            26.022198776682302
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.32266730070114136,
+          "bbox": [
+            466,
+            176,
+            505,
+            211
+          ],
+          "stereo_region_bbox": [
+            474,
+            183,
+            497,
+            204
+          ],
+          "lidar_region_bbox": [
+            474,
+            183,
+            497,
+            204
+          ],
+          "stereo_median_depth_m": 34.166378021240234,
+          "stereo_valid_pixel_count": 483,
+          "lidar_median_depth_m": 32.13868427452011,
+          "lidar_point_count": 11,
+          "stereo_lidar_disagreement_m": 2.027693746720125,
+          "fused_depth_m": 32.13868427452011,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -5.5258410946759575,
+            0.9196127597099109,
+            32.13868427452011
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.2954343259334564,
+          "bbox": [
+            466,
+            173,
+            535,
+            210
+          ],
+          "stereo_region_bbox": [
+            480,
+            180,
+            521,
+            203
+          ],
+          "lidar_region_bbox": [
+            480,
+            180,
+            521,
+            203
+          ],
+          "stereo_median_depth_m": 35.14255905151367,
+          "stereo_valid_pixel_count": 943,
+          "lidar_median_depth_m": 35.146397810452214,
+          "lidar_point_count": 14,
+          "stereo_lidar_disagreement_m": 0.0038387589385422416,
+          "fused_depth_m": 35.146397810452214,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -5.312323309966273,
+            0.9082543207010411,
+            35.146397810452214
+          ]
+        }
+      ]
+    },
+    {
+      "frame_id": "0000000150",
+      "stages": [
+        {
+          "id": "left",
+          "title": "Left camera",
+          "src": "assets/frames/0000000150/left.png",
+          "alt": "Frame 150: left camera",
+          "caption": "KITTI's rectified left RGB image; detector input.",
+          "width": 1242,
+          "height": 375,
+          "kind": "measured_sensor_input"
+        },
+        {
+          "id": "right",
+          "title": "Right camera",
+          "src": "assets/frames/0000000150/right.png",
+          "alt": "Frame 150: right camera",
+          "caption": "Corresponding rectified right RGB image for stereo matching.",
+          "width": 1242,
+          "height": 375,
+          "kind": "measured_sensor_input"
+        },
+        {
+          "id": "rectified-pair",
+          "title": "Supplied rectification",
+          "src": "assets/frames/0000000150/rectified-pair.png",
+          "alt": "Frame 150: supplied rectification",
+          "caption": "Horizontal guides illustrate KITTI's existing alignment. Calibration and rectification were supplied by KITTI.",
+          "width": 2484,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "enhancement",
+          "title": "Light CLAHE",
+          "src": "assets/frames/0000000150/enhancement.png",
+          "alt": "Frame 150: light clahe",
+          "caption": "Left: raw grayscale. Right: CLAHE clip 1, 8x8 tiles. The runtime applies this to both stereo images before matching.",
+          "width": 2484,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "disparity",
+          "title": "Disparity",
+          "src": "assets/frames/0000000150/disparity.png",
+          "alt": "Frame 150: disparity",
+          "caption": "SGBM correspondence displacement; fixed 0-96 pixel scale. Black marks invalid samples.",
+          "width": 1242,
+          "height": 487,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "depth",
+          "title": "Metric depth",
+          "src": "assets/frames/0000000150/depth.png",
+          "alt": "Frame 150: metric depth",
+          "caption": "Z = fB/d using supplied intrinsics and stereo baseline; fixed 2-80 metre scale. Black marks invalid estimates.",
+          "width": 1242,
+          "height": 487,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "detections",
+          "title": "Object detections",
+          "src": "assets/frames/0000000150/detections.png",
+          "alt": "Frame 150: object detections",
+          "caption": "Pretrained YOLO11n car/person detections on the left RGB image. Numbered IDs apply only within this frame.",
+          "width": 1242,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "lidar-projection",
+          "title": "LiDAR projection",
+          "src": "assets/frames/0000000150/lidar-projection.png",
+          "alt": "Frame 150: lidar projection",
+          "caption": "Measured LiDAR returns transformed and projected with KITTI calibration. Colour encodes depth: warm near, cool far, capped at 80 m.",
+          "width": 1242,
+          "height": 375,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "estimates",
+          "title": "Object-depth estimates",
+          "src": "assets/frames/0000000150/estimates.png",
+          "alt": "Frame 150: object-depth estimates",
+          "caption": "Central-60% box medians, at least three samples. Select LiDAR when available, otherwise stereo. These are estimated forward depths, with unverified object membership.",
+          "width": 1242,
+          "height": 547,
+          "kind": "estimated_or_derived_output"
+        },
+        {
+          "id": "bev",
+          "title": "Spatial representation",
+          "src": "assets/frames/0000000150/bev.png",
+          "alt": "Frame 150: spatial representation",
+          "caption": "Stereo and LiDAR occupancy with approximate object-position markers in camera-02 coordinates. Grey: stereo; yellow: LiDAR; green dot: LiDAR-selected estimate; magenta dot: stereo-selected estimate.",
+          "width": 620,
+          "height": 1010,
+          "kind": "estimated_or_derived_output"
+        }
+      ],
+      "objects": [
+        {
+          "class": "car",
+          "confidence": 0.9213346242904663,
+          "bbox": [
+            931,
+            224,
+            1241,
+            372
+          ],
+          "stereo_region_bbox": [
+            993,
+            254,
+            1179,
+            342
+          ],
+          "lidar_region_bbox": [
+            993,
+            254,
+            1179,
+            342
+          ],
+          "stereo_median_depth_m": 4.046018123626709,
+          "stereo_valid_pixel_count": 6013,
+          "lidar_median_depth_m": 8.32799136471746,
+          "lidar_point_count": 565,
+          "stereo_lidar_disagreement_m": 4.281973241090752,
+          "fused_depth_m": 8.32799136471746,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            5.499080693080822,
+            1.4444356924509019,
+            8.32799136471746
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.8875296711921692,
+          "bbox": [
+            771,
+            189,
+            1010,
+            328
+          ],
+          "stereo_region_bbox": [
+            819,
+            217,
+            962,
+            300
+          ],
+          "lidar_region_bbox": [
+            819,
+            217,
+            962,
+            300
+          ],
+          "stereo_median_depth_m": 7.2522969245910645,
+          "stereo_valid_pixel_count": 11499,
+          "lidar_median_depth_m": 6.958200206216674,
+          "lidar_point_count": 586,
+          "stereo_lidar_disagreement_m": 0.2940967183743908,
+          "fused_depth_m": 6.958200206216674,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            2.7092716522984963,
+            0.8259333016994583,
+            6.958200206216674
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.869929850101471,
+          "bbox": [
+            0,
+            206,
+            240,
+            360
+          ],
+          "stereo_region_bbox": [
+            48,
+            237,
+            192,
+            329
+          ],
+          "lidar_region_bbox": [
+            48,
+            237,
+            192,
+            329
+          ],
+          "stereo_median_depth_m": 8.517932891845703,
+          "stereo_valid_pixel_count": 8789,
+          "lidar_median_depth_m": 8.365849174929348,
+          "lidar_point_count": 405,
+          "stereo_lidar_disagreement_m": 0.15208371691635492,
+          "fused_depth_m": 8.365849174929348,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -5.676181945841485,
+            1.2770847915802153,
+            8.365849174929348
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.29259175062179565,
+          "bbox": [
+            280,
+            178,
+            382,
+            220
+          ],
+          "stereo_region_bbox": [
+            300,
+            186,
+            362,
+            212
+          ],
+          "lidar_region_bbox": [
+            300,
+            186,
+            362,
+            212
+          ],
+          "stereo_median_depth_m": 35.14255905151367,
+          "stereo_valid_pixel_count": 1591,
+          "lidar_median_depth_m": 32.23247756460607,
+          "lidar_point_count": 111,
+          "stereo_lidar_disagreement_m": 2.9100814869076004,
+          "fused_depth_m": 32.23247756460607,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -12.443779982199645,
+            1.1679921345817272,
+            32.23247756460607
+          ]
+        },
+        {
+          "class": "car",
+          "confidence": 0.26535531878471375,
+          "bbox": [
+            218,
+            178,
+            386,
+            223
+          ],
+          "stereo_region_bbox": [
+            252,
+            187,
+            352,
+            214
+          ],
+          "lidar_region_bbox": [
+            252,
+            187,
+            352,
+            214
+          ],
+          "stereo_median_depth_m": 34.94288635253906,
+          "stereo_valid_pixel_count": 2275,
+          "lidar_median_depth_m": 32.25586704858259,
+          "lidar_point_count": 179,
+          "stereo_lidar_disagreement_m": 2.6870193039564754,
+          "fused_depth_m": 32.25586704858259,
+          "fusion_source": "lidar_median",
+          "fused_position_camera_m": [
+            -13.749235681455213,
+            1.2358961983900687,
+            32.25586704858259
+          ]
+        }
+      ]
+    }
+  ]
+}
