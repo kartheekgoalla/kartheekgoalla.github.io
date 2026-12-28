@@ -6,7 +6,7 @@
 <meta name="description" content="Kartheek Goalla's computer vision and perception portfolio: stereo-LiDAR perception on KITTI, image-based 3D reconstruction, and a ROS 2 visual odometry coursework demonstration.">
 <meta name="theme-color" content="#050505">
 <title>Kartheek Goalla | Computer Vision &amp; Perception</title>
-<link rel="stylesheet" href="./styles.css?v=3b4d593a4c">
+<link rel="stylesheet" href="./styles.css?v=ddbd0265df">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -27,17 +27,68 @@
 <article class="project-group" id="perception-project" data-project="01" aria-labelledby="pipeline-title">
 <section class="section-shell project-section" id="pipeline" aria-labelledby="pipeline-title">
   <div class="section-label"><span></span>01 / Stereo–LiDAR perception pipeline</div>
-  <div class="project-heading"><h2 id="pipeline-title">Stereo + LiDAR.<br><span class="muted-heading">Perception on KITTI.</span></h2><div class="version-pill"><span class="status-dot"></span>V0.1</div></div>
+  <div class="project-heading"><h2 id="pipeline-title">Stereo + LiDAR.<br><span class="muted-heading">Perception on KITTI.</span></h2><a class="version-pill" href="#object-association"><span class="status-dot"></span>V1.0 update</a></div>
   <p class="intro-copy" id="project-summary"></p>
   <div class="project-tags"><span>KITTI</span><span>OpenCV SGBM</span><span>YOLO11n</span><span>Geometric association</span></div>
   <div class="contribution-panel"><h3>My contribution</h3><p id="contribution-copy"></p></div>
-  <figure class="demo-panel"><div class="panel-bar"><span><span class="status-dot"></span> Camera + BEV</span><span>100 frames</span></div><video id="demo-video" controls loop muted playsinline preload="metadata" aria-label="Recorded camera and bird's-eye-view demonstration"></video><figcaption id="demo-caption"></figcaption></figure>
+  <figure class="demo-panel"><div class="panel-bar"><span><span class="status-dot"></span> V0.1 / Camera + BEV</span><span>100 frames</span></div><video id="demo-video" controls loop muted playsinline preload="metadata" aria-label="Recorded V0.1 camera and bird's-eye-view demonstration"></video><figcaption id="demo-caption"></figcaption></figure>
   <ol class="workflow" id="workflow" aria-label="Pipeline stages"></ol>
   <div class="decision-grid" id="decision-grid"></div>
   <details class="subtle-details"><summary>Changes from the previous version <span aria-hidden="true">+</span></summary><div class="details-body"><ul id="improvements-list"></ul></div></details>
 </section>
+<section class="section-shell pipeline-subsection association-section" id="object-association" aria-labelledby="association-title">
+  <div class="section-label"><span></span>Stereo–LiDAR pipeline / V1.0</div>
+  <div class="section-intro">
+    <h3 id="association-title">Matching camera boxes<br><span class="muted-heading">to 3D objects.</span></h3>
+    <p>When two cars overlap in the image, a median inside the camera box can estimate the nearer car’s depth. V1.0 uses a 3D LiDAR detection to select returns from the intended object.</p>
+  </div>
+  <figure class="demo-panel association-lead">
+    <a href="./association/0211_3.png" aria-label="Open the full overlapping-cars comparison"><img src="./association/0211_3.png" width="1200" height="560" loading="lazy" decoding="async" alt="Overlapping cars in KITTI frame 211. V0.1 selects points from both cars. The V1.0 selection contains 79 returns, all inside the annotated volume."></a>
+    <figcaption><strong>Overlapping cars, KITTI frame 211.</strong> Forward depth changed from 16.73 m to 30.03 m. The annotated object’s surface-depth reference was 30.05 m.</figcaption>
+  </figure>
+  <div class="association-copy">
+    <p>I integrated pretrained PointPillars detections from raw LiDAR and projected the 3D boxes into the left camera. A one-to-one assignment matches same-class YOLO detections to projected LiDAR boxes with at least 0.50 image IoU.</p>
+    <p>The depth estimate is the median forward depth of measured LiDAR returns inside the matched cuboid when at least three usable points are available. The pipeline can fall back to regional LiDAR, then stereo, and records the chosen source, point support, and competing matches.</p>
+  </div>
+  <h4 class="association-heading" id="association-metrics">Matched release comparison</h4>
+  <div class="metrics-panel">
+    <table aria-labelledby="association-metrics" aria-describedby="association-reference">
+      <thead><tr><th scope="col">Measure</th><th scope="col">V0.1</th><th scope="col">V1.0</th></tr></thead>
+      <tbody>
+        <tr><td>Mean absolute relative depth error</td><td>3.96%</td><td>0.93%</td></tr>
+        <tr><td>90th-percentile absolute depth error</td><td>0.928 m</td><td>0.276 m</td></tr>
+        <tr><td>Mean share of selected returns inside the annotated 3D box</td><td>79.28%</td><td>90.45%</td></tr>
+        <tr><td>Camera observations with depth</td><td>726 / 739</td><td>726 / 739</td></tr>
+        <tr><td>Median CPU compute time per frame</td><td>535 ms</td><td>1,737 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="association-copy" id="association-reference">
+    <p>Both versions ran on the same 88 frames from one KITTI drive. The depth-error comparison uses 371 matched observations. The reference is the median forward depth of returns inside a human-annotated 3D box. The estimate and reference share LiDAR measurements, and the labels enter only after inference. The point-selection comparison uses 356 paired detections.</p>
+    <p>Using the earlier central image region as the reference, mean relative disagreement rose from 3.76% to 4.47%. That region can follow an occluder or a neighboring car. The warmed CPU times exclude file loading and export. At 1.737 s per frame, V1.0 ran below the roughly 10 Hz input rate.</p>
+  </div>
+  <div class="association-cases">
+    <figure class="demo-panel">
+      <a href="./association/0062_3.png" aria-label="Open the full tree occlusion comparison"><img src="./association/0062_3.png" width="1200" height="560" loading="lazy" decoding="async" alt="A tree in front of a car in KITTI frame 62. The earlier estimate is 7.7 metres and V1.0 estimates 23.2 metres."></a>
+      <figcaption><strong>Tree occlusion, frame 62.</strong> V1.0 shifted the estimate from 7.71 m to 23.20 m. The annotated volume’s reference was 23.11 m, with competing matches flagged.</figcaption>
+    </figure>
+    <figure class="demo-panel">
+      <a href="./association/0283_3.png" aria-label="Open the full regional LiDAR fallback comparison"><img src="./association/0283_3.png" width="1200" height="560" loading="lazy" decoding="async" alt="A partially occluded car in KITTI frame 283. Both releases return 20.7 metres, while the annotated object reference is 26.7 metres."></a>
+      <figcaption><strong>Wrong-surface fallback, frame 283.</strong> The overlap gate left the car unmatched. Regional LiDAR returned 20.72 m against the 26.65 m reference, with just 2 of 44 selected returns inside the annotated volume.</figcaption>
+    </figure>
+  </div>
+  <details class="subtle-details association-replay">
+    <summary>Watch the recorded comparison <span aria-hidden="true">+</span></summary>
+    <div class="details-body">
+      <figure class="demo-panel">
+        <video controls muted playsinline preload="none" src="./association/comparison.mp4" aria-label="Recorded V0.1 and V1.0 camera and bird’s-eye-view comparison"></video>
+        <figcaption>51 frames from three separate KITTI clips, shown at 5 fps for inspection.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
 <section class="section-shell pipeline-subsection" id="walkthrough" aria-labelledby="walkthrough-title">
-  <div class="section-label"><span></span>Stereo–LiDAR pipeline / Stages</div>
+  <div class="section-label"><span></span>Stereo–LiDAR pipeline / V0.1 stages</div>
   <div class="section-intro"><h3 id="walkthrough-title">Pipeline<br><span class="muted-heading">stages.</span></h3><p>Choose a frame and stage to inspect the inputs and outputs.</p></div>
   <div id="frame-controls" class="frame-controls" role="group" aria-label="Select a recorded frame"></div>
   <div class="walkthrough-panel"><div class="stage-sidebar"><span class="small-label">Processing stages</span><div id="stage-controls" role="group" aria-label="Select a pipeline stage"></div></div><figure class="stage-figure"><div class="stage-heading"><span id="stage-kind"></span><a id="full-image" target="_blank" rel="noopener">Open full image <span aria-hidden="true">↗</span></a></div><div class="image-well"><img id="stage-image" alt="" loading="lazy"></div><figcaption id="stage-caption" aria-live="polite"></figcaption></figure></div>
@@ -49,7 +100,7 @@
   <div class="viewer-footer"><p>Frame 60 / Rectified camera-02 / Metres</p><a class="text-link" href="./content/point-cloud.html" target="_blank" rel="noopener">Open the viewer separately <span aria-hidden="true">↗</span></a></div>
 </section>
 <section class="section-shell pipeline-subsection" id="results" aria-labelledby="results-title">
-  <div class="section-label"><span></span>Stereo–LiDAR pipeline / Evaluation</div>
+  <div class="section-label"><span></span>Stereo–LiDAR pipeline / V0.1 evaluation</div>
   <div class="section-intro"><h3 id="results-title">Evaluation</h3><p id="results-copy"></p></div>
   <div class="evidence-context" id="evidence-context"></div>
   <div class="evaluation-context"><p><strong>Reference:</strong> KITTI annotated-depth medians inside detection boxes.</p></div>
