@@ -3,12 +3,8 @@ const bundle=JSON.parse(document.querySelector('#portfolio-content').textContent
 const content=bundle.content,evaluation=bundle.evaluation,frames=bundle.walkthrough.keyframes;
 const section=id=>content.sections.find(item=>item.id===id);
 const setText=(selector,value)=>{document.querySelector(selector).textContent=value;};
-setText('#project-summary',content.summary);
-setText('#contribution-copy',section('contribution').body);
-setText('#results-copy',section('results').body);
 setText('#disagreement-copy',section('disagreement').body);
 setText('#limits-copy',section('limits').body);
-setText('#demo-caption',content.demo.caption);
 const video=document.querySelector('#demo-video');
 video.src='./content/'+content.demo.src;video.poster='./content/'+content.demo.poster;
 video.loop=content.demo.loop;video.muted=true;
@@ -33,8 +29,6 @@ function renderStage(){
   frame.stages.forEach((s,i)=>{const b=button('',i===stageIndex,()=>{stageIndex=i;renderStage();});appendText(b,'span',String(i+1).padStart(2,'0'),'stage-number');appendText(b,'span',s.title);stages.append(b);});
 }
 renderStage();
-for(const [count,label] of [[evaluation.frame_count,'evaluation frames'],[evaluation.annotated_pixel_samples,'pixel reference samples'],[evaluation.reference_bearing_detections,'reference-bearing detections']]){const p=document.createElement('p');appendText(p,'strong',count.toLocaleString());appendText(p,'span',label);document.querySelector('#evidence-context').append(p);}
-for(const row of evaluation.rows){const tr=document.createElement('tr');for(const value of [row.label,row.legacy.toFixed(3)+' '+row.unit,row['v0.1'].toFixed(3)+' '+row.unit])appendText(tr,'td',value);document.querySelector('#metrics-body').append(tr);}
 setText('#reference-copy',evaluation.reference+' '+evaluation.available_detections+' of '+evaluation.reference_bearing_detections+' reference-bearing detections had selected estimates per profile.');
 for(const [name,value] of Object.entries(evaluation.definitions)){appendText(document.querySelector('#metric-definitions'),'dt',name.replaceAll('_',' '));appendText(document.querySelector('#metric-definitions'),'dd',value);}
 for(const item of ['Box regions can include background or occluders; lower depth error does not establish correct object membership.','Only 10 person detections were included, so the results do not support a separate pedestrian-performance claim.'])appendText(document.querySelector('#evaluation-limits'),'li',item);
